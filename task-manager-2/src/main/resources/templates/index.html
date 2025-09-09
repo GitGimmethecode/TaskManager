@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Task Manager</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container">
+    <h1 class="my-4">Task List</h1>
+
+    <!-- Add Task Form -->
+    <form th:action="@{/tasks/add}" method="post" class="form-inline mb-3">
+        <input type="text" name="description" class="form-control mr-2" placeholder="Enter task description" required>
+        <button type="submit" class="btn btn-primary">Add Task</button>
+    </form>
+
+    <a th:href="@{/change-password}" class="btn btn-warning mb-3">Change Password</a>
+    <a th:href="@{/logout}" class="btn btn-danger mb-3">Logout</a>
+
+    <!-- Table for displaying tasks -->
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Description</th>
+            <th>Complete</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <!-- Iterate through the tasks -->
+        <tr th:each="task : ${tasks}">
+            <td th:text="${task.id}"></td>
+            <td th:text="${task.description}"></td>
+            <td th:text="${task.complete ? 'Yes' : 'No'}"></td>
+            <td>
+                <!-- Toggle Button -->
+                <form th:action="@{/tasks/{id}/toggle(id=${task.id})}" method="post">
+                    <button type="submit" class="btn btn-warning"
+                            th:text="${task.complete ? 'Mark Incomplete' : 'Mark Complete'}"></button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
